@@ -1,0 +1,30 @@
+{
+ "name": "Telkin Tesbihi",
+ "short_name": "Telkin",
+ "start_url": "/telkin/",
+ "scope": "/telkin/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#b45309",
+ "lang": "tr",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

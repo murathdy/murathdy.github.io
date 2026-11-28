@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sinan Ezan Vakti</title>
+<link rel="manifest" href="/ezan/manifest.webmanifest"><meta name="theme-color" content="#047857">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ezan Vakti">
+<link rel="apple-touch-icon" href="/ezan/apple-touch-icon.png"><link rel="icon" href="/ezan/icon-192.png">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#047857;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1b18;padding:16px;box-sizing:border-box}
+.card{background:#fff;border-radius:22px;padding:26px 22px;max-width:380px;width:100%;box-shadow:0 20px 50px #0005;text-align:center}
+.card img{width:84px;height:84px;border-radius:20px}
+h1{font-size:22px;margin:12px 0 4px}
+p{color:#666;margin:0 0 16px;font-size:15px}
+input[type=password],input[type=text]{width:100%;box-sizing:border-box;font:18px system-ui;min-height:50px;border-radius:12px;border:2px solid #ddd;padding:0 14px;text-align:center}
+input:focus{outline:none;border-color:#047857}
+label.sh{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:#555;margin:10px 0}
+button{width:100%;min-height:50px;border:0;border-radius:999px;background:#047857;color:#fff;font:700 17px system-ui;cursor:pointer;margin-top:6px}
+button:disabled{opacity:.6}
+#lkMsg{min-height:22px;margin-top:10px;font-weight:600}
+</style></head><body>
+<div class="card"><img src="/ezan/icon-192.png" alt=""><h1>Sinan Ezan Vakti</h1>
+<form id="lkForm" hidden><p>Bu uygulama şifreli. Şifreyi bu cihazda bir kez gir, bir daha sorulmaz.</p>
+<input id="lkPw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Şifre" required aria-label="Şifre">
+<label class="sh"><input type="checkbox" id="lkShow"> Şifreyi göster</label>
+<button id="lkGo" type="submit">🔓 Aç</button><div id="lkMsg" aria-live="polite"></div></form>
+<div id="lkWait" hidden><p id="lkWaitT">Açılıyor…</p><button id="lkRetry" type="button" hidden>Tekrar dene</button></div>
+<div id="lkErr" hidden></div>
+</div>
+<script src="/lock.js"></script>
+</body></html>
