@@ -29,7 +29,9 @@ button:disabled{opacity:.6}
 </div>
 <script>
 (function(){
-if(navigator.serviceWorker){var s=document.createElement("script");s.src="/lock.js";document.body.appendChild(s);return}
+var useSW=false;
+async function swOk(){if(!navigator.serviceWorker||!navigator.serviceWorker.register)return false;
+ try{await Promise.race([navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(function(){return navigator.serviceWorker.ready}),new Promise(function(_,rej){setTimeout(function(){rej(new Error("zaman aşımı"))},3000)})]);return true}catch(e){return false}}
 /* Service worker olmayan tarayıcılar (Bluefy gibi): sayfayı burada çöz */
 var $=function(i){return document.getElementById(i)};
 function show(id){["lkForm","lkWait","lkErr"].forEach(function(x){$(x).hidden=x!==id})}
@@ -51,7 +53,7 @@ $("lkForm").onsubmit=async function(e){e.preventDefault();var btn=$("lkGo");btn.
   var c=b64(cfg.check);await crypto.subtle.decrypt({name:"AES-GCM",iv:c.slice(0,12)},key,c.slice(12));
   try{await putKey(key)}catch(x){}$("lkMsg").textContent="✅ Doğru! Açılıyor…";await openApp(key)}
  catch(err){$("lkMsg").textContent="❌ Şifre yanlış. Tekrar dene.";btn.disabled=false}};
-main();
+swOk().then(function(ok){if(ok){var s=document.createElement("script");s.src="/lock.js";document.body.appendChild(s)}else main()});
 })();
 </script>
 </body></html>
