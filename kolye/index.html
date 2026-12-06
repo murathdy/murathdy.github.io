@@ -41,7 +41,13 @@ function putKey(k){return idb().then(function(d){return new Promise(function(res
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 async function openApp(key){var r=await fetch("/kolye/index.html.enc",{cache:"no-cache"});var b=new Uint8Array(await r.arrayBuffer());
  var p=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12));var html=new TextDecoder().decode(p);
- document.open();document.write(html);document.close()}
+ var d=new DOMParser().parseFromString(html,"text/html");document.title=d.title||"Kolye";
+ var dh=document.head,db=document.body;dh.innerHTML="";db.innerHTML="";db.removeAttribute("style");
+ [].forEach.call(d.head.childNodes,function(n){if(n.nodeName!=="SCRIPT")dh.appendChild(document.importNode(n,true))});
+ [].forEach.call(d.body.childNodes,function(n){if(n.nodeName!=="SCRIPT")db.appendChild(document.importNode(n,true))});
+ var ss=d.querySelectorAll("script");
+ for(var i=0;i<ss.length;i++){var s=ss[i];await new Promise(function(res){var e=document.createElement("script");[].forEach.call(s.attributes,function(a){if(a.name!=="src")e.setAttribute(a.name,a.value)});
+  if(s.getAttribute("src")){e.onload=e.onerror=res;e.src=s.getAttribute("src");db.appendChild(e)}else{e.textContent=s.textContent;db.appendChild(e);res()}})}}
 async function main(){if(!window.crypto||!crypto.subtle||!window.indexedDB){show("lkErr");$("lkErr").textContent="Bu tarayıcı desteklenmiyor.";return}
  var key=await getKey();if(key){show("lkWait");try{await openApp(key);return}catch(e){$("lkWaitT").textContent="Açılamadı. İnternet bağlantını kontrol et.";$("lkRetry").hidden=false;$("lkRetry").onclick=function(){location.reload()};return}}
  show("lkForm")}
