@@ -1,0 +1,1 @@
+{"name":"Kolye","version":"1","new_install_prompt_erase":true,"builds":[{"chipFamily":"ESP32-S3","parts":[{"path":"kolye-v1.bin","offset":0}]}]}
