@@ -6,6 +6,17 @@ function getKey(){return idb().then(function(d){return new Promise(function(res)
 function putKey(k){return idb().then(function(d){return new Promise(function(res,rej){var t=d.transaction("k","readwrite");t.objectStore("k").put(k,"key");t.oncomplete=res;t.onerror=function(){rej(t.error)}})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function show(id){["lkForm","lkWait","lkErr"].forEach(function(x){$(x).hidden=x!==id})}
+/* Safari service worker'ı geç devreye alırsa: sayfayı burada çöz */
+async function openInPage(key){var p=location.pathname;if(p.endsWith("/"))p+="index.html";
+ var r=await fetch(p+".enc",{cache:"no-cache"});if(!r.ok)throw new Error("yok");var b=new Uint8Array(await r.arrayBuffer());
+ var html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12)));
+ var d=new DOMParser().parseFromString(html,"text/html");document.title=d.title||document.title;
+ var dh=document.head,db=document.body;dh.innerHTML="";db.innerHTML="";db.removeAttribute("style");
+ [].forEach.call(d.head.childNodes,function(n){if(n.nodeName!=="SCRIPT")dh.appendChild(document.importNode(n,true))});
+ [].forEach.call(d.body.childNodes,function(n){if(n.nodeName!=="SCRIPT")db.appendChild(document.importNode(n,true))});
+ var ss=d.querySelectorAll("script");
+ for(var i=0;i<ss.length;i++){var s=ss[i];await new Promise(function(res){var e=document.createElement("script");[].forEach.call(s.attributes,function(a){if(a.name!=="src")e.setAttribute(a.name,a.value)});
+  if(s.getAttribute("src")){e.onload=e.onerror=res;e.src=s.getAttribute("src");db.appendChild(e)}else{e.textContent=s.textContent;db.appendChild(e);res()}})}}
 async function main(){
   if(!("serviceWorker" in navigator)||!window.crypto||!crypto.subtle||!window.indexedDB){show("lkErr");$("lkErr").textContent="Bu tarayıcı desteklenmiyor. iPhone'da Safari, bilgisayarda Chrome ya da Edge kullan.";return}
   try{await navigator.serviceWorker.register("/sw.js",{scope:"/"})}catch(e){}
@@ -15,7 +26,8 @@ async function main(){
     show("lkWait");
     var n=+(sessionStorage.getItem("lkReload")||0);
     if(n<2){sessionStorage.setItem("lkReload",String(n+1));location.reload();return}
-    $("lkWaitT").textContent="Açılamadı. Bir kez daha dene.";$("lkRetry").hidden=false;return}
+    try{await openInPage(key);sessionStorage.removeItem("lkReload");return}catch(e){}
+    $("lkWaitT").textContent="Açılamadı. İnternet bağlantını kontrol et, sonra tekrar dene.";$("lkRetry").hidden=false;return}
   show("lkForm");$("lkPw").focus();
 }
 $("lkRetry").onclick=function(){sessionStorage.removeItem("lkReload");location.reload()};
