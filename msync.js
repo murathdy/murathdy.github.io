@@ -2,7 +2,7 @@
 (function(){
 if(window.__ms)return;
 var OWNER="murathdy",DATA="murathdy-data",SITE="murathdy.github.io",API="https://api.github.com";
-var EXC=new Set(["murat-lock"]);
+var EXC=new Set(["murat-lock","radyo-muzik"]);
 var LS=null;try{LS=window.localStorage;LS.getItem("x")}catch(e){LS=null}
 var P=Storage.prototype,oSet=P.setItem,oRem=P.removeItem,oGet=P.getItem;
 var isMeta=function(k){return String(k).indexOf("__ms")===0||String(k).indexOf("__sync")===0||k==="lkReload"};

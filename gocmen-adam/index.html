@@ -44,11 +44,21 @@ label.o{display:flex;gap:12px;align-items:center;min-height:48px}label.o input{w
 #sh{width:100%;min-height:50px;margin-top:16px;border:2px solid #a81d2b;border-radius:12px;background:none;font-weight:700}#shm:empty{display:none}#shm{overflow-wrap:anywhere}
 #add{display:grid;gap:8px}#add input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--soft);padding:0 14px;font-size:17px}#add button,.lk{display:grid;place-items:center;min-height:48px;border:0;border-radius:12px;background:#a81d2b;color:#fff;font-weight:700;text-decoration:none}
 .h{color:var(--mute);font-size:15px}main{padding-bottom:120px!important}
+#sec{display:grid;grid-template-columns:1fr 1.15fr 1.25fr;gap:6px;margin:0 0 18px}
+#sec button{min-height:50px;border:0;border-radius:14px;background:#7c0f1b;color:#fff;font-size:15px;line-height:1.15;font-weight:700;padding:4px}#sec button[aria-pressed=true]{background:#fff;color:#8c1421}
+#sk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums}#sk input{flex:1;height:44px;accent-color:#ffc93c}
+.big{width:100%;min-height:60px;border:0;border-radius:16px;background:#a81d2b;color:#fff;font-size:18px;font-weight:700;margin-top:18px}
+.st .i{width:50px;flex:none;background:none;border:0;color:var(--red);display:grid;place-items:center;font-size:14px;font-weight:700;padding:0}.st .i svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.al{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0}.al img{width:58px;height:58px;border-radius:10px;object-fit:cover;background:var(--soft);flex:none}.al b{display:block;font-size:17px;font-weight:600;overflow-wrap:anywhere}.al small{color:var(--mute);font-size:14px}.al span{flex:1}
+#fq{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--soft);padding:0 14px;font-size:17px;margin:18px 0 10px}#fb{margin-top:14px;min-height:46px;border:0;border-radius:12px;background:var(--soft);padding:0 16px;font-weight:700}
+#fal h2{font-size:21px;margin:12px 0 2px;overflow-wrap:anywhere}#fal a{color:var(--red)}
 </style></head><body>
 <section id="pl"><div class="in">
+<div id="sec"><button type="button" data-s="radyo">Radyo</button><button type="button" data-s="muz">Müziklerim</button><button type="button" data-s="ucr">Ücretsiz Müzik</button></div>
 <div id="now"><div><h1 id="name">Bir radyo seç</h1><p id="stat" role="status">Listeden bir radyoya dokun.</p></div>
 <button id="play" type="button" aria-label="Çal"></button></div>
 <div id="nav"><button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg>Önceki</button><button type="button" id="next">Sonraki<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div>
+<div id="sk" hidden><span id="t1">0:00</span><input id="sr" type="range" min="0" max="1000" value="0" aria-label="Şarkıda ilerle"><span id="t2">0:00</span></div>
 <div id="vu" aria-hidden="true"></div>
 <div id="vol"><button id="dn" type="button" aria-label="Gücü azalt">−</button><output id="pc" for="rng"></output><button id="up" type="button" aria-label="Gücü artır">+</button></div>
 <input id="rng" type="range" min="100" max="800" step="50" aria-label="Ses gücü">
@@ -56,6 +66,7 @@ label.o{display:flex;gap:12px;align-items:center;min-height:48px}label.o input{w
 <p id="warn"></p>
 </div></section>
 <main class="in">
+<div id="s-radyo">
 <button type="button" id="sh">Arkadaşınla paylaş</button><p class="h" id="shm" role="status"></p>
 <details id="ae"><summary>Ana ekrana ekle</summary><p class="h"><b>iPhone:</b> bu sayfayı Safari'de aç, Paylaş düğmesine dokun, sonra “Ana Ekrana Ekle” ve “Ekle”.</p><p class="h"><b>Android:</b> Chrome'da ⋮ menüsünden “Ana ekrana ekle” ya da “Uygulamayı yükle”.</p></details>
 <script>if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('ae').remove()</script>
@@ -75,6 +86,18 @@ label.o{display:flex;gap:12px;align-items:center;min-height:48px}label.o input{w
 <details><summary>Ses hâlâ az geliyorsa</summary>
 <p class="h">Önce iPhone'un yandaki ses tuşuyla sesi sonuna kadar aç. Bu uygulama yayını sıkıştırıp yükseltir; telefonun hoparlörünün fiziksel sınırını geçemez.</p>
 <p class="h">Yanında “yükseltilemiyor” yazan radyolar, yayıncı izin vermediği için normal seste çalar.</p></details>
+</div>
+<div id="s-muz" hidden>
+<button type="button" class="big" id="mp">+ MP3 ekle</button><input id="mf" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac" multiple hidden>
+<p class="h" id="mm" role="status"></p><div id="ml"></div>
+<details><summary>MP3'ü nasıl eklerim?</summary><p class="h"><b>iPhone:</b> “MP3 ekle”ye dokun, Dosyalar uygulaması açılır, şarkıları seç. Birden fazla seçebilirsin.</p><p class="h"><b>Bilgisayar:</b> “MP3 ekle”ye bas ve dosyaları seç.</p><p class="h">Şarkılar yalnızca bu cihazda durur, başka yere gönderilmez. Uygulamayı ana ekrandan silersen şarkılar da silinir. Apple Music ve Spotify şarkıları kilitli olduğu için eklenemez.</p></details>
+</div>
+<div id="s-ucr" hidden>
+<div id="fs"><input id="fq" type="search" placeholder="Sanatçı, albüm ya da tür ara" aria-label="Ücretsiz müzik ara" autocomplete="off" enterkeyhint="search"><div class="sl" id="fc"></div>
+<p class="h" id="fm" role="status"></p><div id="fl"></div><button type="button" class="big" id="fmore" hidden>Daha fazla göster</button></div>
+<div id="fal" hidden><button type="button" id="fb">← Geri</button><h2 id="fan"></h2><p class="h" id="fai"></p><p class="h" id="fam" role="status"></p><div id="fat"></div></div>
+<details><summary>Bu müzikler nereden geliyor?</summary><p class="h">Jamendo'daki ve bağımsız plak şirketlerindeki sanatçıların, dinlenip indirilmesine izin verdiği albümler. Internet Archive (archive.org) üzerinden gelir. Kendin için dinleyebilirsin; başka bir işte kullanacaksan albümün lisansına bak.</p></details>
+</div>
 </main>
 <script>
 /* Radyo Göçmen Adam ses motoru: yayını indirir, çözer, yükseltir.
@@ -154,7 +177,31 @@ class Radio{
   put(a,off,dur,id){const c=this.c,X=.006,now=c.currentTime;if(!this.t0){this.t=now+.6;this.t0=this.t;this.mode='boost';this.good=this.cu;this.h.state('play');if(this.keep){this.keep=false;setTimeout(()=>{if(id===this.id)this.pl.muted=true},650)}else if(!this.spared||this.spared!==id){this.spared=id;this.spare(this.cu)}}else if(this.t<now+.03)this.t=now+1.2;
     if(this.t-now>45)return;const s=c.createBufferSource(),g=c.createGain(),t=Math.round(this.t*c.sampleRate)/c.sampleRate;s.buffer=a;g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+X);g.gain.setValueAtTime(1,t+dur);g.gain.linearRampToValueAtTime(0,t+dur+X);s.connect(g).connect(this.inp);s.start(t,off,dur+X);this.src.add(s);s.onended=()=>{this.src.delete(s);g.disconnect()};this.t=t+dur}
 }
-if(typeof module!=='undefined')module.exports={Radio};
+/* MP3 dosyaları: aynı yükseltme zinciri. Ekran kilitlenince dosya normal seste ikinci oynatıcıdan sürer. */
+const WAV='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+class Player extends Radio{
+  mkfx(){this.init();if(!this.pe){this.pe=1;this.pl.addEventListener('ended',()=>{if(this.file&&this.on&&(this.locked||this.mode==='plain'))this.h.end()})}
+    if(this.fxc===this.c)return;if(this.fx){this.fx.pause();this.fx.removeAttribute('src')}const f=this.fx=new Audio();f.crossOrigin='anonymous';f.setAttribute('playsinline','');this.c.createMediaElementSource(f).connect(this.inp);this.fxc=this.c;
+    f.addEventListener('ended',()=>{if(f===this.fx&&this.file&&this.on&&!this.locked&&this.mode==='file'&&f.ended)this.h.end()})}
+  arm(){this.stop(true);this.mkfx();this.c.resume().catch(()=>{});for(const p of[this.fx,this.pl]){p.muted=false;p.src=WAV;p.play().catch(()=>{})}}
+  el(){return this.locked||this.mode==='plain'?this.pl:this.fx}
+  pos(){return this.file&&this.el()?this.el().currentTime||0:0}
+  dur(){const d=this.file&&this.el()?this.el().duration:0;return isFinite(d)?d:0}
+  seek(t){if(this.file)try{this.el().currentTime=t}catch(e){}}
+  stop(q){this.file=null;if(this.fx)this.fx.pause();super.stop(q)}
+  play(u){this.file=null;if(this.fx)this.fx.pause();return super.play(u)}
+  async playFile(u,at){at=at||0;
+    if(document.hidden&&this.ios&&this.c&&this.fx){const id=++this.id;if(this.ac)this.ac.abort();for(const s of this.src||[])try{s.stop()}catch(e){}this.src=new Set();this.fx.pause();this.file=u;this.on=true;this.need=this.keep=false;this.locked=true;this.mode='file';this.pl.muted=false;this.pl.src=u;try{await this.pl.play();if(id===this.id)this.h.state('lock')}catch(e){if(id===this.id&&e.name!=='AbortError'){this.on=false;this.h.state('fail')}}return}
+    this.src=this.src||new Set();this.stop(true);this.mkfx();const id=this.id,f=this.fx;this.file=u;this.on=true;this.mode='';this.c.resume().catch(()=>{});this.route();this.h.state('load');
+    try{f.src=u;const p=f.play();if(at)f.currentTime=at;await p;if(id!==this.id)return;this.mode='file';this.h.state('play');
+      if(this.ios&&this.bg){this.pl.muted=true;this.pl.src=u;this.pl.play().catch(()=>{})}return}catch(e){if(id!==this.id)return}
+    f.pause();this.mode='plain';this.pl.muted=false;try{this.pl.src=u;await this.pl.play();if(id!==this.id)return;if(at)this.pl.currentTime=at;this.h.state('plain')}catch(e){if(id===this.id){this.on=false;this.h.state('fail')}}}
+  lock(){if(!this.file)return super.lock();if(!this.ios||!this.bg||!this.on||this.mode!=='file')return;const t=this.fx.currentTime;this.fx.pause();this.locked=true;try{this.pl.currentTime=t}catch(e){}this.pl.muted=false;if(this.pl.paused)this.pl.play().catch(()=>{});this.h.state('lock')}
+  async unlock(){if(!this.file)return super.unlock();if(!this.on)return;const c=this.c;c.resume().catch(()=>{});if(!this.locked)return;const id=this.id,t=c.currentTime;await wait(500);if(id!==this.id||document.hidden||!this.locked)return;
+    if(c.state!=='running'||c.currentTime<=t){this.need=true;this.h.state('tap');return}
+    const f=this.fx,u=this.file;this.route();try{if(f.src!==u){f.src=u}const p=f.play();f.currentTime=this.pl.currentTime;await p;if(id!==this.id)return;f.currentTime=this.pl.currentTime;this.pl.muted=true;this.locked=false;this.mode='file';this.h.state('play')}catch(e){if(id===this.id){this.need=true;this.h.state('tap')}}}
+}
+if(typeof module!=='undefined')module.exports={Radio,Player};
 </script>
 <script>
 {
@@ -164,18 +211,18 @@ const norm=n=>n.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').repl
 const key=n=>norm(n.replace(/\b(turkey|türkiye|canlı|dinle|\d+ ?k(bps)?)\s*$/iu,''));
 const SVG={play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',stop:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'};
 let lvl=LS.g('lvl',200),out=LS.g('out','spk'),fav=LS.g('fav',[]),last=LS.g('last',null),tab=fav.length?'fav':'TR',cur=last,on=false,lists={TR:DEF.TR,NL:DEF.NL,ara:[]},loaded={},no=LS.g('no',{}),bad={},qv='',qt0=LS.g('sira',tab);if(qt0==='ara')qt0='TR';
-const R=new Radio({state(s){const T={load:'Bağlanıyor…',play:'Çalıyor, ses yükseltiliyor',plain:'Çalıyor. Bu yayın yükseltilemiyor, normal seste.',re:'Bağlantı koptu, yeniden bağlanıyor…',fail:'Bu radyoya şu an bağlanılamıyor. Başka bir radyo dene.',stop:'Durdu',lock:'Çalıyor, normal seste',tap:'Normal seste çalıyor. Yükseltmek için ekrana dokun.'};
-  $('stat').textContent=T[s];if(s==='fail'||s==='stop')on=false;if(s==='fail'&&cur){bad[cur.n]=1;list()}if(s==='play'||s==='plain')delete bad[cur.n];if(s==='play'||s==='plain'){if(s==='plain')no[cur.n]=1;else delete no[cur.n];LS.s('no',no);list()}ui()}});
+let tpos=0;const R=new Player({end(){step(1)},state(s){const T={load:'Bağlanıyor…',play:'Çalıyor, ses yükseltiliyor',plain:'Çalıyor. Bu yayın yükseltilemiyor, normal seste.',re:'Bağlantı koptu, yeniden bağlanıyor…',fail:'Bu radyoya şu an bağlanılamıyor. Başka bir radyo dene.',stop:'Durdu',lock:'Çalıyor, normal seste',tap:'Normal seste çalıyor. Yükseltmek için ekrana dokun.'};
+  $('stat').textContent=cur&&cur.f&&s==='fail'?'Bu dosya çalınamadı.':cur&&cur.f&&s==='plain'?'Çalıyor, normal seste.':T[s];if(cur&&cur.f){if(s==='fail'||s==='stop')on=false;ui();return}if(s==='fail'||s==='stop')on=false;if(s==='fail'&&cur){bad[cur.n]=1;list()}if(s==='play'||s==='plain')delete bad[cur.n];if(s==='play'||s==='plain'){if(s==='plain')no[cur.n]=1;else delete no[cur.n];LS.s('no',no);list()}ui()}});
 const MAX=()=>out==='hp'?200:800;
 function vol(){lvl=Math.max(100,Math.min(MAX(),lvl));LS.s('lvl',lvl);LS.s('out',out);$('rng').max=MAX();$('rng').value=lvl;$('pc').innerHTML='%'+lvl+'<small>'+(lvl===100?'normal ses':'yükseltme')+'</small>';
   document.querySelectorAll('#out button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===out));
   $('warn').textContent=out==='hp'?'Kulaklıkta en çok %200. Yüksek sesi uzun süre dinlemek kulağa zarar verir.':out==='bt'?'Yükseltmeden önce araç ya da hoparlör sesini biraz kıs.':'Telefonun kendi sesini de aç. Kulaklık takmadan önce “Kulaklık”ı seç.';R.level(lvl/100,out)}
 function ui(){$('play').innerHTML=on?SVG.stop:SVG.play;$('play').setAttribute('aria-label',on?'Durdur':'Çal');$('name').textContent=cur?cur.n:'Bir radyo seç';
-  if('mediaSession'in navigator)try{navigator.mediaSession.metadata=cur?new MediaMetadata({title:cur.n,artist:'Radyo Göçmen Adam',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]}):null;navigator.mediaSession.playbackState=on?'playing':'paused'}catch(e){}}
-function start(s){cur=s;LS.s('last',s);on=true;R.play(s.u);ui();list()}
-function stop(){on=false;R.stop();ui()}
+  if('mediaSession'in navigator)try{navigator.mediaSession.metadata=cur?new MediaMetadata({title:cur.n,artist:cur.a||'Radyo Göçmen Adam',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]}):null;navigator.mediaSession.playbackState=on?'playing':'paused'}catch(e){}}
+function start(s){if(s.f)return track(s,tpos);ptok++;cur=s;LS.s('last',s);on=true;R.play(s.u);ui();list();songs()}
+function stop(){ptok++;if(cur&&cur.f&&on)tpos=R.pos();on=false;R.stop();ui()}
 const items=(t,v)=>{const A=t==='fav'?fav:lists[t];return v?A.filter(s=>norm(s.n).includes(v)):A};
-function step(d){let L=items(qt0,qv);if(!L.length)L=lists.TR;const i=cur?L.findIndex(x=>x.n===cur.n):-1;start(L[i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length])}
+function step(d){if(cur&&cur.f){const i=mq.findIndex(x=>x.id===cur.id),n=mq.length;if(n)track(mq[i<0?0:(i+d+n)%n]);return}let L=items(qt0,qv);if(!L.length)L=lists.TR;const i=cur?L.findIndex(x=>x.n===cur.n):-1;start(L[i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length])}
 function list(){const v=tab==='ara'?'':norm($('q').value),L=items(tab,v),box=$('list');box.replaceChildren();
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
   for(const s of L){const d=document.createElement('div'),b=document.createElement('button'),f=document.createElement('button'),isF=fav.some(x=>x.n===s.n);d.className='st'+(cur&&cur.n===s.n?' on':'');b.className='n';b.type=f.type='button';b.textContent=s.n;
@@ -194,13 +241,70 @@ $('up').onclick=()=>{lvl+=50;vol()};$('dn').onclick=()=>{lvl-=50;vol()};$('rng')
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('play').onclick=()=>{if(on)stop();else if(cur)start(cur);else start((lists[tab]&&lists[tab][0])||DEF.TR[0])};
 if('mediaSession'in navigator)for(const[a,f]of[['play',()=>cur&&start(cur)],['pause',stop],['stop',stop],['previoustrack',()=>step(-1)],['nexttrack',()=>step(1)]])try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}
-$('bg').checked=LS.g('kilit',true);R.bg=$('bg').checked;$('bg').onchange=e=>{LS.s('kilit',e.target.checked);R.bg=e.target.checked;if(on)start(cur)};
+$('bg').checked=LS.g('kilit',true);R.bg=$('bg').checked;$('bg').onchange=e=>{LS.s('kilit',e.target.checked);R.bg=e.target.checked;if(on){if(cur.f)tpos=R.pos();start(cur)}};
 $('add').onsubmit=e=>{e.preventDefault();const n=$('an').value.trim(),c=secure($('au').value.trim());if(!n||!c||!c[1]){$('am').textContent='Link https:// ile başlamalı.';return}fav=[...fav.filter(x=>x.n!==n),{n,u:[c[0]]}];LS.s('fav',fav);$('add').reset();tab='fav';$('q').value='';list();$('am').textContent=n+' favorilerine eklendi.'};
 const PUB='https://murathdy.github.io/gocmen-adam/';$('sh').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Radyo Göçmen Adam',text:'Sesi yükselten radyo uygulaması. Safari\'de aç, Paylaş > Ana Ekrana Ekle.',url:PUB});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(PUB);$('shm').textContent='Link kopyalandı: '+PUB}catch(e){$('shm').textContent='Linki kopyala: '+PUB}};
 let end=0;$('sl').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;end=+m?Date.now()+m*6e4:0;document.querySelectorAll('#sl button').forEach(b=>b.setAttribute('aria-pressed',b===e.target))};
 setInterval(()=>{if(end&&Date.now()>end){end=0;stop();document.querySelectorAll('#sl button').forEach(b=>b.setAttribute('aria-pressed',false))}},2000);
 const N=28;$('vu').innerHTML='<i></i>'.repeat(N);const bars=[...$('vu').children];setInterval(()=>{const v=on?R.meter():0;bars.forEach((b,i)=>b.classList.toggle('on',i<v*N))},110);
 vol();ui();list();load('TR');if(qt0==='NL')load('NL');if(cur)$('stat').textContent='Çalmak için düğmeye bas.';
+/* ---------- Müziklerim ve Ücretsiz Müzik ---------- */
+const IC={dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>',sv:'<svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 3.5l4 4M7 11H5v9h14v-9h-2"/></svg>',rm:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+let dbp;const db=()=>dbp||(dbp=new Promise((y,z)=>{const r=indexedDB.open('radyo-muzik',1);r.onupgradeneeded=()=>{r.result.createObjectStore('m',{keyPath:'id'});r.result.createObjectStore('b')};r.onsuccess=()=>y(r.result);r.onerror=()=>{dbp=null;z(r.error)}}));
+const get=async(s,k)=>{const d=await db();return new Promise((y,z)=>{const o=d.transaction(s).objectStore(s),q=k===undefined?o.getAll():o.get(k);q.onsuccess=()=>y(q.result);q.onerror=()=>z(q.error)})};
+const edit=async f=>{const d=await db();return new Promise((y,z)=>{const t=d.transaction(['m','b'],'readwrite');f(t.objectStore('m'),t.objectStore('b'));t.oncomplete=()=>y();t.onerror=t.onabort=()=>z(t.error||new Error('kayit'))})};
+const mb=n=>(n/1048576).toLocaleString('tr',{maximumFractionDigits:n<1e7?1:0})+' MB',mmss=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+const full=e=>/quota/i.test(e&&e.name||'')?'Cihazda yer kalmadı. Birkaç şarkı sil, sonra tekrar dene.':'Kaydedilemedi. Tekrar dene.';
+let mine=[],mq=[],ptok=0,urls=new Map(),busy={},sec='radyo',album=null;
+async function urlOf(t){if(urls.has(t.id))return urls.get(t.id);const b=mine.some(x=>x.id===t.id)?await get('b',t.id):null;const u=b?URL.createObjectURL(b):t.src||null;if(u)urls.set(t.id,u);return u}
+function near(t){const i=mq.findIndex(x=>x.id===t.id),keep=new Set([-1,0,1].map(d=>mq[(i+d+mq.length)%mq.length]).filter(Boolean).map(x=>x.id));for(const[k,u]of urls)if(!keep.has(k)){if(u.startsWith('blob:'))URL.revokeObjectURL(u);urls.delete(k)}for(const x of mq)if(keep.has(x.id))urlOf(x).catch(()=>{})}
+async function track(t,at){const k=++ptok;cur=t;on=true;tpos=0;ui();songs();let u=urls.get(t.id);if(!u){if(!document.hidden)R.arm();$('stat').textContent='Açılıyor…';u=await urlOf(t).catch(()=>null);if(k!==ptok)return}
+  if(!u){on=false;ui();$('stat').textContent='Bu şarkı bulunamadı.';return}R.playFile(u,at);near(t)}
+function row(t,q,btns){const d=document.createElement('div'),b=document.createElement('button'),m=document.createElement('small');d.className='st'+(cur&&cur.id===t.id?' on':'');b.className='n';b.type='button';b.textContent=t.n;m.textContent=[t.a,t.l?mmss(t.l):'',t.z?mb(t.z):''].filter(Boolean).join(' · ');if(m.textContent)b.append(m);b.onclick=()=>{mq=q;track(t)};d.append(b,...btns);return d}
+function ib(svg,label,f){const b=document.createElement('button');b.type='button';b.className='i';b.innerHTML=svg;b.setAttribute('aria-label',label);if(f)b.onclick=f;else b.disabled=true;return b}
+function songs(){$('ml').replaceChildren(...mine.map(t=>row(t,mine,[ib(IC.sv,t.n+' dosyasını telefona kaydet',()=>save(t)),ib(IC.rm,t.n+' sil',()=>del(t))])));
+  if(album)$('fat').replaceChildren(...album.t.map(t=>{const has=mine.some(x=>x.id===t.id),p=busy[t.id];return row(t,album.t,[p!==undefined?ib('%'+p,'İndiriliyor'):has?ib(IC.ok,'İndirildi'):ib(IC.dl,t.n+' indir',()=>down(t))])}))}
+const count=x=>{$('mm').textContent=(x?x+' ':'')+(mine.length?mine.length+' şarkı · '+mb(mine.reduce((a,t)=>a+(t.z||0),0)):'Henüz şarkı yok. “MP3 ekle”ye dokun ya da Ücretsiz Müzik bölümünden indir.')};
+async function mload(){try{mine=(await get('m')).sort((a,b)=>b.t-a.t)}catch(e){$('mm').textContent='Bu tarayıcı şarkı saklamaya izin vermiyor. Gizli sekmedeysen normal sekmede aç.';return}count();songs()}
+const persist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};
+$('mp').onclick=()=>$('mf').click();
+$('mf').onchange=async e=>{const F=[...e.target.files];e.target.value='';persist();let ok=0,dup=0,bad2=0,err='';for(const f of F){if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|flac)$/i.test(f.name)){bad2++;continue}const id='f:'+f.name+':'+f.size;if(mine.some(x=>x.id===id)){dup++;continue}
+    $('mm').textContent='Ekleniyor… '+(ok+1)+' / '+F.length;const m={id,n:f.name.replace(/\.[a-z0-9]{2,4}$/i,'').replace(/_/g,' '),a:'',z:f.size,t:Date.now()+ok,x:(/\.([a-z0-9]{2,4})$/i.exec(f.name)||[,'mp3'])[1]};
+    try{const b=new Blob([await f.arrayBuffer()],{type:f.type||'audio/mpeg'});await edit((M,B)=>{M.put({...m,f:1});B.put(b,id)});mine=[{...m,f:1},...mine];ok++}catch(x){err=full(x);break}}
+  count(err||[ok?ok+' şarkı eklendi.':'',dup?dup+' şarkı zaten vardı.':'',bad2?bad2+' dosya müzik değil.':''].filter(Boolean).join(' '));songs()};
+async function del(t){if(!confirm('“'+t.n+'” silinsin mi?'))return;try{await edit((M,B)=>{M.delete(t.id);B.delete(t.id)})}catch(e){count('Silinemedi.');return}if(cur&&cur.id===t.id){stop();cur=null;ui()}const u=urls.get(t.id);if(u&&u.startsWith('blob:'))URL.revokeObjectURL(u);urls.delete(t.id);const q=mq===mine;mine=mine.filter(x=>x.id!==t.id);if(q)mq=mine;count();songs()}
+async function save(t){try{const b=await get('b',t.id),n=((t.a?t.a+' - ':'')+t.n).replace(/[\\/:*?"<>|]/g,' ').trim()+'.'+(t.x||'mp3'),f=new File([b],n,{type:b.type});
+    if(R.ios&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}catch(e){if(e.name!=='AbortError')count('Kaydedilemedi, tekrar dokun.')}}
+async function down(t){if(busy[t.id]!==undefined)return;persist();busy[t.id]=0;songs();const A=album;let err='İndirilemedi. İnternetini kontrol edip tekrar dene.';
+  try{const r=await fetch(t.src,{credentials:'omit'});if(!r.ok)throw 0;const tot=+r.headers.get('content-length')||t.z||0,rd=r.body.getReader(),P=[];let g=0;for(;;){const{done,value}=await rd.read();if(done)break;P.push(value);g+=value.length;const p=tot?Math.min(99,Math.floor(g/tot*100)):0;if(p>=busy[t.id]+5){busy[t.id]=p;songs()}}
+    if(tot&&g<tot*.98)throw 0;const m={id:t.id,n:t.n,a:t.a,z:g,l:t.l,t:Date.now(),x:'mp3',f:1,src:t.src};err='';try{await edit((M,B)=>{M.put(m);B.put(new Blob(P,{type:'audio/mpeg'}),t.id)});mine=[m,...mine]}catch(e){err=full(e)}}catch(e){}
+  delete busy[t.id];if(A===album)$('fam').textContent=err||'“'+t.n+'” indirildi. Müziklerim bölümünde.';count();songs()}
+/* Internet Archive: yalnızca Jamendo ve bağımsız plak şirketi koleksiyonları */
+const IA='https://archive.org/',CH=[['Türk','title:(turkish OR turk OR turkce OR alaturca OR anatolian OR istanbul OR saz) OR subject:(turkish OR turkce)'],['Piyano','subject:(piano) OR title:(piano)'],['Gitar','subject:("acoustic guitar" OR guitar) OR title:(guitar)'],['Klasik','subject:(classical)'],['Dinlendirici','subject:(relaxing OR relax OR chillout OR meditation)'],['Caz','subject:(jazz)'],['Rock','subject:(rock)'],['Pop','subject:(pop)'],['Dünya','subject:("world music" OR world OR folk)'],['Elektronik','subject:(electronic)']];
+let fqs='',fp=1,fn=0,falb=[];
+async function find(q,more){const n=++fn;if(!more){fp=1;falb=[];$('fl').replaceChildren()}else fp++;fqs=q;$('fmore').hidden=true;$('fm').textContent='Aranıyor…';
+  try{const p=new URLSearchParams({q:'(collection:jamendo-albums OR collection:netlabels) AND format:MP3 AND ('+q+')',rows:30,page:fp,output:'json'});for(const f of['identifier','title','creator','licenseurl'])p.append('fl[]',f);p.append('sort[]','downloads desc');
+    const r=await fetch(IA+'advancedsearch.php?'+p,{signal:AbortSignal.timeout(25000)}),j=(await r.json()).response;if(n!==fn)return;falb.push(...j.docs);
+    $('fm').textContent=j.numFound?j.numFound.toLocaleString('tr')+' albüm. Dinlemek için birine dokun.':'Bulunamadı. Başka bir kelime dene. Bilinen şarkıcıların şarkıları burada olmaz.';$('fmore').hidden=falb.length>=j.numFound;
+    for(const d of j.docs){const b=document.createElement('button'),im=new Image,s=document.createElement('span'),t=document.createElement('b'),a=document.createElement('small'),[al,ar]=nm(d);b.type='button';b.className='al';im.alt='';im.loading='lazy';im.src=IA+'services/img/'+encodeURIComponent(d.identifier);t.textContent=al;a.textContent=ar;s.append(t,a);b.append(im,s);b.onclick=()=>open1(d,al,ar);$('fl').append(b)}
+  }catch(e){if(n===fn){if(more)fp--;$('fm').textContent='Müzik arşivine ulaşılamadı. İnternetini kontrol et, sonra tekrar dene.'}}}
+const one=x=>Array.isArray(x)?x.join(', '):x||'';
+function nm(d){let t=one(d.title),a=one(d.creator);const i=t.indexOf(' - ');if(i>0&&(!a||t.slice(0,i)===a)){a=a||t.slice(0,i);t=t.slice(i+3)}return[t||d.identifier,a]}
+let scr=0;async function open1(d,al,ar){scr=scrollY;const A=album={id:d.identifier,t:[]};$('fs').hidden=true;$('fal').hidden=false;$('fan').textContent=al;$('fat').replaceChildren();$('fai').textContent=ar+' · ';const l=document.createElement('a');l.target='_blank';l.rel='noopener';l.href=IA+'details/'+encodeURIComponent(d.identifier);l.textContent='Kaynak ve lisans';$('fai').append(l);$('fam').textContent='Şarkılar yükleniyor…';$('fal').scrollIntoView({block:'start'});
+  try{const r=await fetch(IA+'metadata/'+encodeURIComponent(d.identifier)+'/files',{signal:AbortSignal.timeout(25000)}),F=(await r.json()).result||[];if(A!==album)return;const M=new Map;
+    for(const f of F){if(!/\.mp3$/i.test(f.name)||f.private==='true')continue;const k=(f.source==='derivative'&&f.original||f.name).replace(/(_64kb|_vbr)?\.[a-z0-9]+$/i,''),o=M.get(k);if(!o||+f.size>+o.size)M.set(k,f)}
+    const len=x=>/:/.test(x)?x.split(':').reduce((a,b)=>a*60+ +b,0):+x||0;
+    A.t=[...M.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr',{numeric:true})).map(f=>({f:1,id:'ia:'+d.identifier+'/'+f.name,n:f.title||f.name.replace(/\.mp3$/i,''),a:f.artist||f.creator||ar,l:len(f.length||''),z:+f.size||0,src:IA+'download/'+encodeURIComponent(d.identifier)+'/'+f.name.split('/').map(encodeURIComponent).join('/')}));
+    $('fam').textContent=A.t.length?'Dinlemek için adına, indirmek için oka dokun.':'Bu albümde MP3 yok.';songs()}catch(e){if(A===album)$('fam').textContent='Albüm açılamadı. Geri dönüp tekrar dene.'}}
+$('fb').onclick=()=>{album=null;$('fal').hidden=true;$('fs').hidden=false;scrollTo(0,scr)};$('fmore').onclick=()=>find(fqs,true);
+const chip=b=>document.querySelectorAll('#fc button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+for(const[n,q]of CH){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{$('fq').value='';chip(b);find(q)};$('fc').append(b)}
+let ft;$('fq').oninput=()=>{clearTimeout(ft);ft=setTimeout(()=>{const v=$('fq').value.replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\b(AND|OR|NOT|TO)\b/g,' ').trim().replace(/\s+/g,' ');if(v.length<2)return;chip(null);const w='('+v.split(' ').join(' AND ')+')';find('title:'+w+' OR creator:'+w+' OR subject:'+w)},600)};
+function view(s){sec=s;for(const x of['radyo','muz','ucr'])$('s-'+x).hidden=x!==s;document.querySelectorAll('#sec button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));LS.s('bolum',s);if(s==='ucr'&&!fn)$('fc').firstChild.click()}
+$('sec').onclick=e=>{const s=e.target.dataset.s;if(!s)return;view(s);if(s!=='radyo')$('s-'+s).scrollIntoView({block:'end'})};
+let drag=false;$('sr').oninput=e=>{drag=true;$('t1').textContent=mmss(e.target.value/1000*(R.dur()||tdur))};$('sr').onchange=e=>{drag=false;const t=e.target.value/1000*(R.dur()||tdur);if(on)R.seek(t);else tpos=t};
+let tdur=0;setInterval(()=>{const f=!!(cur&&cur.f);$('sk').hidden=!f;if(!f||drag)return;const d=(on&&R.dur())||cur.l||tdur,p=on?R.pos():tpos;if(on&&d)tdur=d;$('t1').textContent=mmss(p);$('t2').textContent=mmss(d);$('sr').value=d?p/d*1000:0},400);
+mload();view(LS.g('bolum','radyo'));
 }
 </script>
 
