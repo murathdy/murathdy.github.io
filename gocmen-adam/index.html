@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Radyo Göçmen Adam</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2a1534">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Göçmen Adam">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#241012;--mute:#6d5558;--line:#ead9da;--red:#a81d2b;--soft:#fbeeee}
+@media (prefers-color-scheme:dark){:root{--bg:#1a0d0f;--ink:#fbeeee;--mute:#c5a9ac;--line:#44272b;--red:#ff8a8f;--soft:#2b1619}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+.in{max-width:760px;margin:0 auto;padding:0 16px}
+#pl{background:#a81d2b;color:#fff;padding:18px 0 20px}
+#now{display:flex;align-items:center;gap:14px}
+#now div{flex:1}h1{font-size:28px;line-height:1.1;margin:0;overflow-wrap:anywhere}
+#stat{margin:5px 0 0;font-size:15px;min-height:22px}
+#play{flex:none;width:76px;height:76px;border-radius:50%;border:0;background:#fff;color:#a81d2b;display:grid;place-items:center}
+#play svg{width:36px;height:36px;fill:currentColor}
+#vu{display:flex;gap:3px;height:34px;align-items:flex-end;margin:16px 0 14px}#vu i{flex:1;background:#ffffff40;height:100%;border-radius:2px}#vu i.on{background:#ffc93c}
+#vol{display:flex;align-items:center;gap:12px}
+#vol button{width:72px;height:72px;border-radius:18px;border:0;background:#7c0f1b;color:#fff;font-size:38px;line-height:1;flex:none}
+#vol output{flex:1;text-align:center;font-weight:800;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+#vol small{display:block;font-size:14px;font-weight:500;margin-top:6px}
+#rng{width:100%;height:44px;accent-color:#ffc93c;margin:6px 0 4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{min-height:48px;border-radius:12px;border:2px solid #ffffff55;background:none;color:#fff;font-size:15px;line-height:1.15;padding:4px}
+.seg button[aria-pressed=true]{background:#fff;color:#8c1421;border-color:#fff;font-weight:700}
+#warn{font-size:14px;margin:10px 0 0}
+#tabs{display:flex;gap:6px;margin:18px 0 10px}#tabs button{flex:1;min-height:46px;border:0;border-radius:12px;background:var(--soft);font-size:15px;padding:0 4px}
+#tabs button[aria-pressed=true]{background:#a81d2b;color:#fff;font-weight:700}
+#q{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--soft);padding:0 14px;font-size:17px}
+.st{display:flex;border-bottom:1px solid var(--line)}
+.st .n{flex:1;text-align:left;background:none;border:0;min-height:58px;padding:8px 0;overflow-wrap:anywhere;font-size:18px}
+.st small{display:block;color:var(--mute);font-size:14px}.st.on .n{color:var(--red);font-weight:700}
+.st .f{width:54px;background:none;border:0;font-size:26px;color:var(--red)}
+#msg{color:var(--mute);padding:14px 0}
+details{margin:18px 0 0}summary{min-height:44px;font-weight:700;padding:10px 0}
+label.o{display:flex;gap:12px;align-items:center;min-height:48px}label.o input{width:24px;height:24px;flex:none}
+.sl{display:flex;gap:6px;flex-wrap:wrap}.sl button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
+.sl button[aria-pressed=true]{background:#a81d2b;color:#fff}
+#sh{width:100%;min-height:50px;margin-top:16px;border:2px solid #a81d2b;border-radius:12px;background:none;font-weight:700}#shm:empty{display:none}#shm{overflow-wrap:anywhere}
+#add{display:grid;gap:8px}#add input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--soft);padding:0 14px;font-size:17px}#add button,.lk{display:grid;place-items:center;min-height:48px;border:0;border-radius:12px;background:#a81d2b;color:#fff;font-weight:700;text-decoration:none}
+.h{color:var(--mute);font-size:15px}main{padding-bottom:120px!important}
+</style></head><body>
+<section id="pl"><div class="in">
+<div id="now"><div><h1 id="name">Bir radyo seç</h1><p id="stat" role="status">Listeden bir radyoya dokun.</p></div>
+<button id="play" type="button" aria-label="Çal"></button></div>
+<div id="vu" aria-hidden="true"></div>
+<div id="vol"><button id="dn" type="button" aria-label="Gücü azalt">−</button><output id="pc" for="rng"></output><button id="up" type="button" aria-label="Gücü artır">+</button></div>
+<input id="rng" type="range" min="100" max="800" step="50" aria-label="Ses gücü">
+<div class="seg" id="out"><button type="button" data-o="spk">Telefon hoparlörü</button><button type="button" data-o="bt">Bluetooth / araba</button><button type="button" data-o="hp">Kulaklık</button></div>
+<p id="warn"></p>
+</div></section>
+<main class="in">
+<button type="button" id="sh">Arkadaşınla paylaş</button><p class="h" id="shm" role="status"></p>
+<details id="ae"><summary>Ana ekrana ekle</summary><p class="h"><b>iPhone:</b> bu sayfayı Safari'de aç, Paylaş düğmesine dokun, sonra “Ana Ekrana Ekle” ve “Ekle”.</p><p class="h"><b>Android:</b> Chrome'da ⋮ menüsünden “Ana ekrana ekle” ya da “Uygulamayı yükle”.</p></details>
+<script>if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('ae').remove()</script>
+<div id="tabs"><button type="button" data-t="fav">★ Favori</button><button type="button" data-t="TR">Türkiye</button><button type="button" data-t="NL">Hollanda</button><button type="button" data-t="ara">Dünya</button></div>
+<input id="q" type="search" placeholder="Radyo ara" aria-label="Radyo ara" autocomplete="off">
+<p id="msg" role="status"></p><div id="list"></div>
+<details><summary>Listede olmayan radyoyu ekle</summary>
+<p class="h">Radyonun yayın linki varsa buraya yapıştır (https ile başlamalı). Favorilerine eklenir.</p>
+<form id="add"><input id="an" placeholder="Radyonun adı" aria-label="Radyonun adı" maxlength="60" required><input id="au" placeholder="https://…" aria-label="Yayın linki" inputmode="url" autocapitalize="off" autocomplete="off" required><button type="submit">Ekle</button><p class="h" id="am" role="status"></p></form></details>
+<details><summary>Radyo Kulesi uygulaması</summary>
+<p class="h">Radyo Kulesi ayrı bir uygulama olarak açılır; orada çalan ses yükseltilmez.</p>
+<a class="lk" href="https://apps.apple.com/app/id932743253" target="_blank" rel="noopener">Radyo Kulesi'ne git</a></details>
+<details><summary>Uyku ve ekran ayarları</summary>
+<p class="h">Uyku: süre bitince radyo susar.</p><div class="sl" id="sl"><button type="button" data-m="0">Kapalı</button><button type="button" data-m="15">15 dk</button><button type="button" data-m="30">30 dk</button><button type="button" data-m="60">60 dk</button></div>
+<label class="o"><input type="checkbox" id="bg"><span>Ekran kapanınca da çalsın</span></label>
+<p class="h">iPhone, ekran kapalıyken yükseltmeye izin vermiyor. O sırada radyo normal seste çalar, ekranı açınca yeniden yükselir. Bu ayar internet kullanımını yaklaşık iki katına çıkarır.</p></details>
+<details><summary>Ses hâlâ az geliyorsa</summary>
+<p class="h">Önce iPhone'un yandaki ses tuşuyla sesi sonuna kadar aç. Bu uygulama yayını sıkıştırıp yükseltir; telefonun hoparlörünün fiziksel sınırını geçemez.</p>
+<p class="h">Yanında “yükseltilemiyor” yazan radyolar, yayıncı izin vermediği için normal seste çalar.</p></details>
+</main>
+<script>
+/* Radyo Göçmen Adam ses motoru: yayını indirir, çözer, yükseltir.
+   iPhone'da canlı yayın <audio> üzerinden yükseltilemediği için MP3/AAC çerçeveleri elle çözülür. */
+const BR1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],BR2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160],SR=[44100,48000,32000],ASR=[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350];
+function frameAt(b,i){ // {len,dur,k} | null
+  if(b[i]!==0xff||(b[i+1]&0xe0)!==0xe0)return null;
+  if((b[i+1]&0xf6)===0xf0){const r=ASR[(b[i+2]>>2)&15],len=((b[i+3]&3)<<11)|(b[i+4]<<3)|(b[i+5]>>5);return r&&len>7?{len,dur:1024*((b[i+6]&3)+1)/r,k:'a'+r}:null}
+  const v=(b[i+1]>>3)&3,l=(b[i+1]>>1)&3,br=b[i+2]>>4,s=(b[i+2]>>2)&3;if(v===1||l!==1||s===3||!br||br===15)return null;
+  const r=SR[s]>>(v===3?0:v===2?1:2),kb=(v===3?BR1:BR2)[br];return{len:Math.floor((v===3?144:72)*kb*1000/r)+((b[i+2]>>1)&1),dur:(v===3?1152:576)/r,k:'m'+r}
+}
+const cat=(a,b)=>{const o=new Uint8Array(a.length+b.length);o.set(a);o.set(b,a.length);return o};
+class Frames{constructor(cb){this.b=new Uint8Array(0);this.cb=cb}
+  push(d){let b=this.b=cat(this.b,d),i=0;while(i+10<b.length){const f=frameAt(b,i);if(!f){i++;continue}if(i+f.len+10>b.length)break;const g=frameAt(b,i+f.len);if(!g||g.k!==f.k){i++;continue}this.cb(b.slice(i,i+f.len),f.dur,f.k);i+=f.len}this.b=b.slice(i)}}
+function tsAudio(b){ // MPEG-TS içinden ses
+  let pmt=-1,aud=-1;const out=[];let n=0;for(let p=0;p+188<=b.length;p+=188){if(b[p]!==0x47)continue;const pid=((b[p+1]&31)<<8)|b[p+2],st=b[p+1]&64,af=(b[p+3]>>4)&3;let q=p+4;const e=p+188;if(!(af&1))continue;if(af&2)q+=1+b[q];if(q>=e)continue;
+    if(pid===0&&st){q+=1+b[q]+8;const l=e;for(;q+4<=l;q+=4){if((b[q]<<8|b[q+1])!==0){pmt=((b[q+2]&31)<<8)|b[q+3];break}}}
+    else if(pid===pmt&&st&&aud<0){q+=1+b[q];const l=q+3+(((b[q+1]&15)<<8)|b[q+2])-4;q+=12+(((b[q+10]&15)<<8)|b[q+11]);for(;q+5<=l;){const t=b[q],id=((b[q+1]&31)<<8)|b[q+2];if(t===15||t===3||t===4){aud=id;break}q+=5+(((b[q+3]&15)<<8)|b[q+4])}}
+    else if(pid===aud){if(st)q+=9+b[q+8];if(q<e){out.push(b.subarray(q,e));n+=e-q}}}
+  const o=new Uint8Array(n);let i=0;for(const x of out){o.set(x,i);i+=x.length}return o}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+class Radio{
+  constructor(h){this.h=h;this.ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);this.id=0;this.L=2;this.o='spk';this.bg=false}
+  init(){if(this.c&&this.c.state!=='closed'&&!this.dead)return;if(this.c)this.c.close().catch(()=>{});this.dead=false;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+    const c=this.c=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'}),q=(t,f,g)=>{const n=c.createBiquadFilter();n.type=t;n.frequency.value=f;n.gain.value=g;return n};
+    this.inp=c.createGain();this.hp=q('highpass',20,0);this.pr=q('peaking',3000,0);this.pr.Q.value=.8;this.cm=c.createDynamicsCompressor();this.g=c.createGain();this.c2=c.createDynamicsCompressor();this.sh2=q('highshelf',5000,0);this.sh=c.createWaveShaper();this.an=c.createAnalyser();this.an.fftSize=1024;this.master=c.createGain();
+    const k=new Float32Array(16385);for(let i=0;i<16385;i++){const x=(i/8192-1)*16,a=Math.abs(x);k[i]=Math.sign(x)*(a<.7?a:.7+.28*Math.tanh((a-.7)/.28))}this.sh.curve=k;this.pre=c.createGain();this.pre.gain.value=1/16;
+    this.inp.connect(this.hp).connect(this.pr).connect(this.sh2).connect(this.cm).connect(this.g).connect(this.c2).connect(this.pre).connect(this.sh).connect(this.master).connect(this.an);
+    if(!this.pl){this.pl=new Audio();this.pl.setAttribute('playsinline','');this.watch()}
+    c.onstatechange=()=>{if(c===this.c&&c.state!=='running'&&this.on&&!document.hidden)c.resume().catch(()=>{})};
+    this.level(this.L,this.o)}
+  route(){try{this.an.disconnect()}catch(e){}this.an.connect(this.c.destination);this.master.gain.cancelScheduledValues(0);this.master.gain.value=1}
+  /* iPhone ekran kapanınca Web Audio'yu durdurur: aynı yayın sessizce hazır bekler, kilitlenince sesi açılır */
+  watch(){document.addEventListener('visibilitychange',()=>document.hidden?this.lock():this.unlock());
+    document.addEventListener('pointerup',()=>{if(this.need&&this.on){this.need=false;this.dead=true;this.play(this.urls)}},true)}
+  spare(u){if(!this.ios||!this.bg)return;this.pl.muted=true;this.pl.src=u;this.pl.play().catch(()=>{})}
+  lock(){if(!this.ios||!this.bg||!this.on||this.mode!=='boost')return;this.id++;if(this.ac)this.ac.abort();this.master.gain.value=0;for(const s of this.src)try{s.stop()}catch(e){}this.src=new Set();
+    this.mode='plain';this.locked=true;this.pl.muted=false;if(this.pl.paused||this.pl.error){this.pl.src=this.good;this.pl.play().catch(()=>{})}this.h.state('lock')}
+  async unlock(){if(!this.on)return;if(!this.locked){this.c.resume().catch(()=>{});return}this.locked=false;const id=++this.id,c=this.c;c.resume().catch(()=>{});const t=c.currentTime;await wait(900);if(id!==this.id||document.hidden){if(id===this.id)this.locked=true;return}
+    if(c.state!=='running'||c.currentTime<=t){this.need=true;this.h.state('tap');return}this.route();this.keep=true;this.run([this.good],id)}
+  level(L,o){this.L=L;this.o=o;if(!this.c)return;const t=this.c.currentTime,x=Math.min(1,(L-1)/3),y=Math.max(0,(L-4)/4),b=L>1,s=(p,v)=>p.setTargetAtTime(v,t,.05),spk=o==='spk'&&b;
+    s(this.hp.frequency,spk?220+80*y:20);s(this.pr.gain,spk?3+5*x+2*y:b?1.5*x:0);s(this.sh2.gain,spk?2*x:0);
+    s(this.cm.threshold,b?-14-18*x:0);s(this.cm.ratio,b?4+5*x:1);s(this.cm.knee,b?8:0);s(this.cm.attack,.004);s(this.cm.release,.15);s(this.g.gain,b?.8+.3*x:1);s(this.pre.gain,(b?1+1.3*x+2.2*y:1)/16);
+    s(this.c2.threshold,b?-9:0);s(this.c2.ratio,b?20:1);s(this.c2.knee,b?4:0);s(this.c2.attack,.001);s(this.c2.release,.08)}
+  meter(){if(!this.on||!this.c)return 0;if(this.mode==='plain')return this.pl.paused?0:.35;const a=this.ab||(this.ab=new Float32Array(1024));this.an.getFloatTimeDomainData(a);let s=0;for(const v of a)s+=v*v;return Math.min(1,Math.max(0,(20*Math.log10(Math.sqrt(s/1024)+1e-6)+36)/34))}
+  stop(q){this.id++;this.on=false;this.need=this.locked=this.keep=false;if(this.ac)this.ac.abort();if(this.pl){this.pl.pause();this.pl.removeAttribute('src')}if(this.c){for(const s of this.src||[])try{s.stop()}catch(e){}this.src=new Set()}if(!q)this.h.state('stop')}
+  async play(urls){if(!this.c)this.src=new Set();this.stop(true);this.init();this.urls=urls;const id=this.id;this.on=true;this.mode='';this.c.resume().catch(()=>{});this.route();this.h.state('load');
+    /* dokunuş anında aç: iPhone izin versin */ this.pl.muted=false;this.pl.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';this.pl.play().catch(()=>{});
+    if(document.hidden&&this.ios)return this.plain(urls,id);return this.run(urls,id)}
+  async run(urls,id){let good=null,tries=0;
+    while(id===this.id){for(const u of good?[good]:urls){if(id!==this.id)return;this.begin();this.cu=u;try{await this.stream(u,id)}catch(e){}if(id!==this.id)return;if(this.t0){good=u;break}}
+      if(!good)break;if(this.t0&&this.c.currentTime-this.t0>20)tries=0;if(++tries>6){this.on=false;this.h.state('fail');return}this.h.state('re');await wait(Math.min(8000,800*tries))}
+    if(id!==this.id)return;return this.plain(urls,id)}
+  /* yayıncı izin vermiyor: normal seste */
+  async plain(urls,id){this.pl.muted=false;this.mode='plain';for(const u of urls){this.pl.src=u;try{await Promise.race([this.pl.play(),wait(12000).then(()=>{throw 0})]);if(id!==this.id)return;this.h.state('plain');this.pl.onerror=()=>{if(id===this.id&&this.on){this.on=false;this.h.state('fail')}};return}catch(e){if(id!==this.id)return}}
+    this.on=false;this.h.state('fail')}
+  begin(){this.fr=[];this.fd=0;this.pre0=[];this.t=0;this.t0=0;this.ch=Promise.resolve();this.fk=''}
+  async stream(u,id){const ac=this.ac=new AbortController();let beat=Date.now(),frames=0;const F=new Frames((d,s,k)=>{frames++;this.frame(d,s,k,id)});
+    const dog=setInterval(()=>{if(Date.now()-beat>(this.t0?15000:9000))ac.abort()},1000);
+    try{const opt={signal:ac.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'};
+      if(/\.m3u8?(\?|$)/i.test(u))return await this.hls(u,opt,F,()=>{beat=Date.now()},id,()=>frames);
+      const r=await fetch(u,opt),ct=r.headers.get('content-type')||'';if(!r.ok||!r.body)throw 0;if(/mpegurl/i.test(ct)){r.body.cancel();return await this.hls(r.url,opt,F,()=>{beat=Date.now()},id,()=>frames)}
+      const rd=r.body.getReader();let got=0;for(;;){const{done,value}=await rd.read();if(done||id!==this.id)break;beat=Date.now();got+=value.length;F.push(value);if(got>300000&&!frames)throw 0}}
+    finally{clearInterval(dog);ac.abort();if(id===this.id&&this.t0){const left=this.t-this.c.currentTime;if(left>0)await wait(left*600)}}}
+  async hls(u,opt,F,beat,id,cnt){let seen=-1,err=0;const txt=async x=>{const r=await fetch(x,opt);if(!r.ok)throw 0;return[await r.text(),r.url]};
+    let[t,b]=await txt(u);if(/#EXT-X-STREAM-INF/.test(t)){const L=t.split('\n').map(x=>x.trim()),v=[];L.forEach((x,i)=>{if(x.startsWith('#EXT-X-STREAM-INF')){let j=i+1;while(L[j]&&L[j][0]==='#')j++;v.push([+(/[:,]BANDWIDTH=(\d+)/.exec(x)||[])[1]||0,L[j]])}});v.sort((a,b)=>a[0]-b[0]);const good=v.filter(x=>x[0]>=90000);u=new URL((good[0]||v[v.length-1])[1],b).href;[t,b]=await txt(u)}
+    while(id===this.id){if(/#EXT-X-MAP|#EXT-X-KEY:(?!METHOD=NONE)/.test(t))throw 0;let sq=+(/#EXT-X-MEDIA-SEQUENCE:(\d+)/.exec(t)||[])[1]||0;const segs=t.split('\n').map(x=>x.trim()).filter(x=>x&&x[0]!=='#').map(x=>[sq++,new URL(x,b).href]);
+      if(segs.length&&segs[segs.length-1][0]<seen-2)seen=-1;
+      const nw=seen<0?segs.slice(-3):segs.filter(s=>s[0]>seen);for(const[n,s]of nw){const r=await fetch(s,opt);if(!r.ok){if(++err>3)throw 0;continue}const d=new Uint8Array(await r.arrayBuffer());if(id!==this.id)return;beat();F.push(d[0]===0x47?tsAudio(d):d);seen=n;if(!cnt())throw 0}
+      if(/#EXT-X-ENDLIST/.test(t))return;await wait(nw.length?1500:900);[t,b]=await txt(u)}}
+  frame(d,s,k,id){if(this.fk&&k!==this.fk){this.fr=[];this.fd=0;this.pre0=[]}this.fk=k;this.fr.push([d,s]);this.fd+=s;if(this.fd<1)return;const n=this.fr,p=this.pre0;this.fr=[];this.fd=0;const all=[...p,...n];this.pre0=n.slice(-Math.ceil(.25/s));if(!p.length)return;
+    const len=all.reduce((a,x)=>a+x[0].length,0),buf=new Uint8Array(len);let o=0;for(const x of all){buf.set(x[0],o);o+=x[0].length}const sum=a=>a.reduce((q,x)=>q+x[1],0),pd=sum(p),nd=sum(n);
+    this.ch=this.ch.then(async()=>{let a;try{a=await new Promise((y,z)=>{const q=this.c.decodeAudioData(buf.buffer,y,z);if(q&&q.catch)q.catch(z)})}catch(e){return}if(id===this.id)this.put(a,pd-.1,nd,id)})}
+  put(a,off,dur,id){const c=this.c,X=.006,now=c.currentTime;if(!this.t0){this.t=now+.6;this.t0=this.t;this.mode='boost';this.good=this.cu;this.h.state('play');if(this.keep){this.keep=false;setTimeout(()=>{if(id===this.id)this.pl.muted=true},650)}else if(!this.spared||this.spared!==id){this.spared=id;this.spare(this.cu)}}else if(this.t<now+.03)this.t=now+1.2;
+    if(this.t-now>45)return;const s=c.createBufferSource(),g=c.createGain(),t=Math.round(this.t*c.sampleRate)/c.sampleRate;s.buffer=a;g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+X);g.gain.setValueAtTime(1,t+dur);g.gain.linearRampToValueAtTime(0,t+dur+X);s.connect(g).connect(this.inp);s.start(t,off,dur+X);this.src.add(s);s.onended=()=>{this.src.delete(s);g.disconnect()};this.t=t+dur}
+}
+if(typeof module!=='undefined')module.exports={Radio};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),LS={g(k,d){try{return JSON.parse(localStorage.getItem('radyo-'+k))??d}catch(e){return d}},s(k,v){try{localStorage.setItem('radyo-'+k,JSON.stringify(v))}catch(e){}}};
+const DEF={"TR": [{"n": "Alem FM Atmosfer", "u": ["https://turkmedya.radyotvonline.net/alematmosfer"]}, {"n": "Alem FM", "u": ["https://turkmedya.radyotvonline.net/alemfmaac"]}, {"n": "Alem FM Slow", "u": ["https://turkmedya.radyotvonline.net/alemfmslow"]}, {"n": "Alem FM Plaktan", "u": ["https://turkmedya.radyotvonline.net/alemplaktan"]}, {"n": "Alem FM Farabesk", "u": ["https://turkmedya.radyotvonline.net/alemfarabesk"]}, {"n": "TRT Türkü", "u": ["https://rd-trtturku.medya.trt.com.tr/master_128.m3u8"]}, {"n": "Kral FM", "u": ["https://dygedge2.radyotvonline.net/kralfm/playlist.m3u8"]}, {"n": "Kral Pop", "u": ["https://ssldyg.radyotvonline.com/smil/smil:kralpop.smil/playlist.m3u8"]}, {"n": "Power FM", "u": ["https://live.powerapp.com.tr/powerfmadver/mpeg/icecast.audio"]}, {"n": "Power Pop", "u": ["https://listen.powerapp.com.tr/powerpop/128/chunks.m3u8"]}, {"n": "Joy Türk", "u": ["https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC"]}, {"n": "SlowTürk", "u": ["https://stream.radyotvonline.net/hls/play/slowturk.m3u8"]}, {"n": "Best FM", "u": ["https://ssldyg.radyotvonline.com/best/bestfm.stream/playlist.m3u8"]}, {"n": "Radyo Fenomen", "u": ["https://live.radyofenomen.com/fenomen/128/icecast.audio"]}, {"n": "Kiss Türk", "u": ["https://kiss.radyotvonline.net/kissturk"]}, {"n": "DamarTurk FM", "u": ["https://live.radyositesihazir.com:10997/stream?type=http"]}, {"n": "Radyo Seymen", "u": ["https://yayin.radyoseymen.com.tr:1070/stream"]}, {"n": "TRT Radyo 1", "u": ["https://trt.radyotvonline.net/trt1"]}, {"n": "Radyo Turkuvaz", "u": ["https://trkvz-radyolar.ercdn.net/radyoturkuvaz/playlist.m3u8"]}, {"n": "Karadeniz FM", "u": ["https://moondigitaledge.radyotvonline.net/karadenizfm/playlist.m3u8"]}, {"n": "Lalegül FM", "u": ["https://icecast.netmedya.net/lalegulfm"]}, {"n": "A Spor", "u": ["https://trkvz-radyolar.ercdn.net/asporradyo/chunklist.m3u8"]}, {"n": "Radyo Spor", "u": ["https://moondigitaledge.radyotvonline.net/radyospor/playlist.m3u8"]}, {"n": "Metro FM", "u": ["https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM_SC"]}, {"n": "Süper FM 2", "u": ["https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER2_SC"]}, {"n": "Pal Station", "u": ["https://moondigitaledge.radyotvonline.net/palstation/playlist.m3u8"]}, {"n": "Pal FM", "u": ["https://ssl4.radyotvonline.com/radyohome/palfmhome.stream/playlist.m3u8"]}, {"n": "Pal Nostalji", "u": ["https://moondigitalmaster.radyotvonline.net/palnostalji/playlist.m3u8"]}, {"n": "Baba Radyo", "u": ["https://officialbabaradyo.radyotvonline.net/babaofficial"]}, {"n": "Arabesk FM", "u": ["https://yayin.radyodurak.com/8016/stream"]}, {"n": "Radyo 7 Arabesk", "u": ["https://moondigitaledge2.radyotvonline.net/radyo7arabesk/playlist.m3u8"]}, {"n": "Radyo D", "u": ["https://radyo.duhnet.tv/radyod"]}], "NL": [{"n": "NPO Radio 1", "u": ["https://icecast.omroep.nl/radio1-bb-mp3"]}, {"n": "NPO Radio 2", "u": ["https://icecast.omroep.nl/radio2-bb-mp3"]}, {"n": "NPO 3FM", "u": ["https://icecast.omroep.nl/3fm-bb-mp3"]}]};
+const norm=n=>n.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[^a-z0-9\u0370-\uffff]/g,'').replace(/[\u0300-\u036f]/g,'');
+const key=n=>norm(n.replace(/\b(turkey|türkiye|canlı|dinle|\d+ ?k(bps)?)\s*$/iu,''));
+const SVG={play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',stop:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'};
+let lvl=LS.g('lvl',200),out=LS.g('out','spk'),fav=LS.g('fav',[]),last=LS.g('last',null),tab=fav.length?'fav':'TR',cur=last,on=false,lists={TR:DEF.TR,NL:DEF.NL,ara:[]},loaded={},no=LS.g('no',{}),bad={};
+const R=new Radio({state(s){const T={load:'Bağlanıyor…',play:'Çalıyor, ses yükseltiliyor',plain:'Çalıyor. Bu yayın yükseltilemiyor, normal seste.',re:'Bağlantı koptu, yeniden bağlanıyor…',fail:'Bu radyoya şu an bağlanılamıyor. Başka bir radyo dene.',stop:'Durdu',lock:'Çalıyor, normal seste',tap:'Normal seste çalıyor. Yükseltmek için ekrana dokun.'};
+  $('stat').textContent=T[s];if(s==='fail'||s==='stop')on=false;if(s==='fail'&&cur){bad[cur.n]=1;list()}if(s==='play'||s==='plain')delete bad[cur.n];if(s==='play'||s==='plain'){if(s==='plain')no[cur.n]=1;else delete no[cur.n];LS.s('no',no);list()}ui()}});
+const MAX=()=>out==='hp'?200:800;
+function vol(){lvl=Math.max(100,Math.min(MAX(),lvl));LS.s('lvl',lvl);LS.s('out',out);$('rng').max=MAX();$('rng').value=lvl;$('pc').innerHTML='%'+lvl+'<small>'+(lvl===100?'normal ses':'yükseltme')+'</small>';
+  document.querySelectorAll('#out button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===out));
+  $('warn').textContent=out==='hp'?'Kulaklıkta en çok %200. Yüksek sesi uzun süre dinlemek kulağa zarar verir.':out==='bt'?'Yükseltmeden önce araç ya da hoparlör sesini biraz kıs.':'Telefonun kendi sesini de aç. Kulaklık takmadan önce “Kulaklık”ı seç.';R.level(lvl/100,out)}
+function ui(){$('play').innerHTML=on?SVG.stop:SVG.play;$('play').setAttribute('aria-label',on?'Durdur':'Çal');$('name').textContent=cur?cur.n:'Bir radyo seç';
+  if('mediaSession'in navigator)try{navigator.mediaSession.metadata=cur?new MediaMetadata({title:cur.n,artist:'Radyo Göçmen Adam',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]}):null;navigator.mediaSession.playbackState=on?'playing':'paused'}catch(e){}}
+function start(s){cur=s;LS.s('last',s);on=true;R.play(s.u);ui();list()}
+function stop(){on=false;R.stop();ui()}
+function list(){const v=tab==='ara'?'':norm($('q').value),A=tab==='fav'?fav:lists[tab],L=v?A.filter(s=>norm(s.n).includes(v)):A,box=$('list');box.replaceChildren();
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+  for(const s of L){const d=document.createElement('div'),b=document.createElement('button'),f=document.createElement('button'),isF=fav.some(x=>x.n===s.n);d.className='st'+(cur&&cur.n===s.n?' on':'');b.className='n';b.type=f.type='button';b.textContent=s.n;
+    if(no[s.n]||bad[s.n]){const m=document.createElement('small');m.textContent=bad[s.n]?'şu an açılmıyor':'yükseltilemiyor';b.append(m)}
+    b.onclick=()=>start(s);f.className='f';f.textContent=isF?'★':'☆';f.setAttribute('aria-label',s.n+(isF?' favoriden çıkar':' favoriye ekle'));f.onclick=()=>{fav=isF?fav.filter(x=>x.n!==s.n):[...fav,s];LS.s('fav',fav);list()};d.append(b,f);box.append(d)}
+  if(v&&!L.length)$('msg').textContent='Burada bulunamadı. “Dünya” sekmesinde ara.';else if(tab==='fav'&&!L.length)$('msg').textContent='Henüz favori yok. Bir radyonun yanındaki ☆ işaretine dokun.';else if(tab==='ara')$('msg').textContent=L.length?L.length+' radyo bulundu':'Aramak için radyo adını yaz.';else $('msg').textContent=L.length+' radyo'+(loaded[tab]===1?' · liste yükleniyor…':loaded[tab]===-1?' · tam liste yüklenemedi, sekmeye tekrar dokun':'')}
+const API=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info','https://all.api.radio-browser.info'];
+async function api(p){for(const a of API)try{const r=await fetch(a+p,{signal:AbortSignal.timeout(20000)});if(r.ok)return await r.json()}catch(e){}return null}
+const secure=u=>{try{const x=new URL(u);if(x.protocol==='https:')return[u,1];if(x.protocol!=='http:'||/^[\d.]+$/.test(x.hostname))return null;x.protocol='https:';return[x.href,0]}catch(e){return null}};
+function merge(base,rows){const m=new Map(base.map(s=>[key(s.n),{n:s.n,u:[...s.u],w:[]}]));for(const r of rows){const c=secure(r.url_resolved||r.url),n=(r.name||'').trim();if(!n||!c||/H\.26|OGG|FLAC/i.test(r.codec||''))continue;const k=key(n)||n;let x=m.get(k);if(!x)m.set(k,x={n:n.slice(0,60),u:[],w:[]});const a=c[1]?x.u:x.w;if(!a.includes(c[0])&&a.length<4)a.push(c[0])}return[...m.values()].map(x=>({n:x.n,u:[...x.u,...x.w]}))}
+async function load(t){if(loaded[t]>0||!DEF[t])return;loaded[t]=1;list();const j=await api(`/json/stations/search?countrycode=${t}&order=clickcount&reverse=true&hidebroken=true&limit=3000`);if(j){lists[t]=merge(DEF[t],j);loaded[t]=2}else loaded[t]=-1;if(tab===t)list()}
+let qt,qn=0;$('q').oninput=()=>{clearTimeout(qt);if(tab!=='ara'){qt=setTimeout(list,150);return}qt=setTimeout(async()=>{const v=$('q').value.trim(),n=++qn;if(v.length<2)return;$('msg').textContent='Aranıyor…';const j=await api(`/json/stations/search?name=${encodeURIComponent(v)}&order=clickcount&reverse=true&hidebroken=true&limit=150`);if(n!==qn)return;const lo=x=>x.toLocaleLowerCase('tr');lists.ara=merge([...DEF.TR,...DEF.NL].filter(s=>lo(s.n).includes(lo(v))),j||[]);list();if(tab==='ara'&&!lists.ara.length)$('msg').textContent=j?'Bulunamadı. Adı daha kısa yaz.':'Radyo listesine ulaşılamadı. İnternetini kontrol et.'},450)};
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;tab=t;list();load(t);if(t==='ara'){$('q').focus();$('q').oninput()}};
+$('out').onclick=e=>{if(e.target.dataset.o){out=e.target.dataset.o;vol()}};
+$('up').onclick=()=>{lvl+=50;vol()};$('dn').onclick=()=>{lvl-=50;vol()};$('rng').oninput=e=>{lvl=+e.target.value;vol()};
+$('play').onclick=()=>{if(on)stop();else if(cur)start(cur);else start((lists[tab]&&lists[tab][0])||DEF.TR[0])};
+if('mediaSession'in navigator)for(const[a,f]of[['play',()=>cur&&start(cur)],['pause',stop],['stop',stop]])try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}
+$('bg').checked=LS.g('kilit',true);R.bg=$('bg').checked;$('bg').onchange=e=>{LS.s('kilit',e.target.checked);R.bg=e.target.checked;if(on)start(cur)};
+$('add').onsubmit=e=>{e.preventDefault();const n=$('an').value.trim(),c=secure($('au').value.trim());if(!n||!c||!c[1]){$('am').textContent='Link https:// ile başlamalı.';return}fav=[...fav.filter(x=>x.n!==n),{n,u:[c[0]]}];LS.s('fav',fav);$('add').reset();tab='fav';$('q').value='';list();$('am').textContent=n+' favorilerine eklendi.'};
+const PUB='https://murathdy.github.io/gocmen-adam/';$('sh').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Radyo Göçmen Adam',text:'Sesi yükselten radyo uygulaması. Safari\'de aç, Paylaş > Ana Ekrana Ekle.',url:PUB});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(PUB);$('shm').textContent='Link kopyalandı: '+PUB}catch(e){$('shm').textContent='Linki kopyala: '+PUB}};
+let end=0;$('sl').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;end=+m?Date.now()+m*6e4:0;document.querySelectorAll('#sl button').forEach(b=>b.setAttribute('aria-pressed',b===e.target))};
+setInterval(()=>{if(end&&Date.now()>end){end=0;stop();document.querySelectorAll('#sl button').forEach(b=>b.setAttribute('aria-pressed',false))}},2000);
+const N=28;$('vu').innerHTML='<i></i>'.repeat(N);const bars=[...$('vu').children];setInterval(()=>{const v=on?R.meter():0;bars.forEach((b,i)=>b.classList.toggle('on',i<v*N))},110);
+vol();ui();list();load('TR');if(cur)$('stat').textContent='Çalmak için düğmeye bas.';
+}
+</script>
+
+</body></html>
